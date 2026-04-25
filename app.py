@@ -1,5 +1,8 @@
 import streamlit as st
 import requests
+import os
+
+url = os.getenv("WEBHOOK_URL")
 
 st.title("🤝 Your Personal Assistant")
 
@@ -35,16 +38,14 @@ if user_message:
 
     try:
         response = requests.post(
-            "http://localhost:5678/webhook/d3a7b3ef-da34-4aa3-b019-5d291912c60f",
+            url,   # ✅ FIXED
             json={"message": user_message},
             timeout=15
         )
 
-        # 🔥 DEBUG (optional)
         print("STATUS:", response.status_code)
         print("RAW RESPONSE:", response.text)
 
-        # ✅ Safe response handling
         if response.headers.get("Content-Type", "").startswith("application/json"):
             data = response.json()
 
@@ -55,13 +56,11 @@ if user_message:
             else:
                 ai_response = str(data)
         else:
-            # if not JSON, just show raw text
             ai_response = response.text if response.text else "⚠️ Empty response from server"
 
     except Exception as e:
         ai_response = f"⚠️ Error: {str(e)}"
 
-    # show assistant message
     with st.chat_message("assistant"):
         st.markdown(ai_response)
 
