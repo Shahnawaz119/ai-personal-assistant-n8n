@@ -40,7 +40,8 @@ if user_message:
         response = requests.post(
             url,   # ✅ FIXED
             json={"message": user_message},
-            timeout=20
+
+            timeout=30
         )
 
         print("STATUS:", response.status_code)
@@ -51,8 +52,6 @@ if user_message:
 
             if isinstance(data, list) and len(data) > 0:
                 ai_response = data[0].get("output", "No response")
-            elif isinstance(data, dict):
-                ai_response = data.get("output", "No response")
             else:
                 ai_response = str(data)
         else:
