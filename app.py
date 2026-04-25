@@ -40,7 +40,7 @@ if user_message:
         response = requests.post(
             url,   # ✅ FIXED
             json={"message": user_message},
-            timeout=15
+            timeout=20
         )
 
         print("STATUS:", response.status_code)
